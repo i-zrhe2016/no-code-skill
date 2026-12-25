@@ -1,6 +1,6 @@
 # no-code-skill
 
-在“不写代码模式”和“正常模式”之间切换的 Claude Code skill（skill 名：`code-mode-switch`）。
+在“不写代码模式”和“正常模式”之间切换的 Claude Code skill（skill 名：`no-code`）。
 
 用途：流程还没确认时不让 Claude 改代码，同时工具调用和自动化照常进行。
 
@@ -17,13 +17,13 @@
 macOS / Linux：
 
 ```bash
-git clone https://github.com/i-zrhe2016/no-code-skill.git ~/.claude/skills/code-mode-switch
+git clone https://github.com/i-zrhe2016/no-code-skill.git ~/.claude/skills/no-code
 ```
 
 Windows PowerShell：
 
 ```powershell
-git clone https://github.com/i-zrhe2016/no-code-skill.git "$HOME\.claude\skills\code-mode-switch"
+git clone https://github.com/i-zrhe2016/no-code-skill.git "$HOME\.claude\skills\no-code"
 ```
 
 ### 项目级（只在当前项目可用）
@@ -31,30 +31,30 @@ git clone https://github.com/i-zrhe2016/no-code-skill.git "$HOME\.claude\skills\
 在项目根目录执行：
 
 ```bash
-mkdir -p .claude/skills/code-mode-switch
+mkdir -p .claude/skills/no-code
 curl -fsSL https://raw.githubusercontent.com/i-zrhe2016/no-code-skill/main/SKILL.md \
-  -o .claude/skills/code-mode-switch/SKILL.md
+  -o .claude/skills/no-code/SKILL.md
 ```
 
 仓库为私有时，`curl` 无法直接下载，请克隆后手动复制 `SKILL.md`。
 
 ### 验证
 
-启动 Claude Code，输入 `/code-mode-switch`，应回复已进入不写代码模式。如果找不到该命令，重启 Claude Code 再试。
+启动 Claude Code，输入 `/no-code`，应回复已进入不写代码模式。如果找不到该命令，检查 Skill 目录是否为 `no-code`，然后重启 Claude Code 再试。
 
 ## 使用
 
 | 操作 | 命令 | 或直接说 |
 |---|---|---|
-| 进入不写代码模式 | `/code-mode-switch` | 进入不写代码模式 |
-| 回到正常模式 | `/code-mode-switch 正常` | 进入正常模式 |
+| 进入不写代码模式 | `/no-code` | 进入不写代码模式 |
+| 回到正常模式 | `/no-code 正常` | 进入正常模式 |
 
 推荐流程：
 
 1. 进入不写代码模式。
 2. 描述需求，让 Claude 读代码、跑现有脚本，并给出执行流程。
 3. 讨论、修改，直到流程确定。
-4. 进入正常模式，按确认的流程实现。
+4. 输入 `/no-code 正常`，按确认的流程实现。
 
 “好的”“可以”“继续”只表示认可方案，不会切换模式。
 
@@ -74,14 +74,14 @@ curl -fsSL https://raw.githubusercontent.com/i-zrhe2016/no-code-skill/main/SKILL
 个人级安装：
 
 ```bash
-git -C ~/.claude/skills/code-mode-switch pull
+git -C ~/.claude/skills/no-code pull
 ```
 
 项目级安装：重新执行上面的 `curl` 命令。
 
 ## 卸载
 
-删除对应的 `code-mode-switch` 目录即可。
+删除对应的 `no-code` 目录即可。
 
 ## 限制
 
